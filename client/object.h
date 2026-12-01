@@ -1,17 +1,20 @@
 #ifndef OBJECT_H
 #define OBJECT_H
+#include <raylib.h>
 
-
-
+#include "window.h"
 
 /** @name dodge objects
  * @{
  */
-#define OBJECT_SIZE     30 
+#define OBJECT_SIZE     50
 #define OBJECT_COLOR    LIGHTGRAY
-#define OBJECT_SPEED    300 //< will change the decision of variable object speed later
+#define OBJECT_SPEED    200 //< will change the decision of variable object speed later
 #define OBJECT_MAX      10
+#define OBJECT_MAX_Y WINDOW_HEIGHT - OBJECT_SIZE
 /**@}*/
+
+
 
 
 /** @brief Object that player has to dodge 
@@ -43,6 +46,10 @@ typedef struct{
   int count;
 }object_count;
 
+void draw_object(float* pos_y);
+int random_x_generator();
+void increase_y_speed(float* pos_y);
+void draw_multiple_objects(object_count* object);
 
 
 #endif // OBJECT_H

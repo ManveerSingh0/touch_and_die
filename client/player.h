@@ -1,5 +1,11 @@
- #ifndef PLAYER_H
+#ifndef PLAYER_H
 #define PLAYER_H
+
+#include <raylib.h>
+#include "window.h"
+#include "input.h"
+
+
 /** @file player.h
  */
 
@@ -11,13 +17,16 @@
 #define PLAYER_SIZE       50
 #define PLAYER_SPEED      300.0f
 #define PLAYER_COLOR      RED
-#define PLAYER_Y_POSITION (SCREEN_HEIGHT - PLAYER_SIZE)
+#define PLAYER_Y_POSITION (WINDOW_HEIGHT - PLAYER_SIZE)
+
 
 /**
  *  maximum a player can move to the player_max_x position  to the right side
  */
-#define PLAYER_MAX_X (SCREEN_WIDTH - PLAYER_SIZE)
+#define PLAYER_MAX_X WINDOW_WIDTH - PLAYER_SIZE
 /** @} */
+
+
 
 
 /**
@@ -35,7 +44,13 @@
 
 typedef struct{
   float x;
-}player;
+}player; 
+
+
+
+void draw_player(player* p, float dt);
+int out_of_bound(player p);
+int player_direction(input_keys ik);
 
 
 #endif // PLAYER_H

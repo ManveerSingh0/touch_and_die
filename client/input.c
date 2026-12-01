@@ -1,6 +1,10 @@
+#include "input.h"
 
 
-/* input_keys read_input(){ */
-/*   return (input_keys){ .left = IsKeyDown(KEY_LEFT),  */
-/* 			 .right = IsKeyDown(KEY_RIGHT)}; */
-/* } */
+// now let's check which key the use has pressed
+input_keys which_key_pressed(){
+  return (input_keys){
+    .left = IsKeyDown(KEY_LEFT),
+    .right = IsKeyDown(KEY_RIGHT)
+  };
+}
