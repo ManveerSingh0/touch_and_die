@@ -23,18 +23,20 @@ void draw_object(float* pos_y){
 }
 
 
-
 /*
- * 1. object should be created new after crossing max_y_value [ ] 
+ * 1. object should be created new after crossing max_y_value [X] 
  * 2. i need function to manage max amount of objects         [X] 
  * 3. How to create multiple objects ?                        [X]
+ * 4. create project after certain period of time             [ ]
  * 
  */
 
+float added_time = 0.0f;
 
 void draw_multiple_objects(object_count* object){
 
-  if(object->count < OBJECT_MAX){
+  added_time += GetFrameTime();
+  if(object->count < OBJECT_MAX && OBJECT_CREATE_TIME <= added_time){
       // Then 
       object->o[object->count] = (Object){
 	.x = random_x_generator(),
@@ -42,6 +44,7 @@ void draw_multiple_objects(object_count* object){
       };
 
       object->count++;
+      added_time = 0.0f;
   }
   
   for(int i = 0; i < object->count;){

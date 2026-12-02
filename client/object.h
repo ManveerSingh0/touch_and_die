@@ -12,8 +12,10 @@
 #define OBJECT_SPEED    200 //< will change the decision of variable object speed later
 #define OBJECT_MAX      10
 #define OBJECT_MAX_Y WINDOW_HEIGHT - OBJECT_SIZE
+#define OBJECT_CREATE_TIME 1.0f
 /**@}*/
 
+extern float added_time;
 
 
 
@@ -50,6 +52,7 @@ void draw_object(float* pos_y);
 int random_x_generator();
 void increase_y_speed(float* pos_y);
 void draw_multiple_objects(object_count* object);
+
 
 
 #endif // OBJECT_H
